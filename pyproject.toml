@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nocturne-veil"
+version = "1.0.0"
+description = "NOCTURNE // VEIL V1 - Local-first Linux security dashboard by THE KERNEL ASCENDANT"
+readme = "README.md"
+requires-python = ">=3.12"
+license = {text = "MIT"}
+authors = [{name = "THE KERNEL ASCENDANT"}]
+dependencies = [
+  "textual>=0.70.0",
+  "rich>=13.7.0",
+  "psutil>=5.9.0",
+  "cryptography>=42.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[project.scripts]
+nocturne = "nocturne.__main__:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
